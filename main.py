@@ -25,6 +25,11 @@ app.add_middleware(
 async def root():
     return {"message": "Server is running successfully"}
 
+
+@app.get('/health')
+async def health():
+    return {"status": "ok", "service": "cognisketch-backend", "version": "1.0.0"}
+
 app.include_router(calculator_router, prefix="/calculate", tags=["calculate"])
 
 
